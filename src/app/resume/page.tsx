@@ -13,7 +13,6 @@ export default function ResumePage() {
           </div>
           <div className="resume-contact">
             <span>contact@sharma-raghav.com</span>
-            <span>+91 86055 32112</span>
             <span>sharma-raghav.com</span>
             <span>github.com/raghav19sh</span>
           </div>
