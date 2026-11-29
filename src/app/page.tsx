@@ -1,60 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Code2, FileText, Wrench, ShieldCheck, Github, Mail, Moon, Hand, FlaskConical } from "lucide-react";
-import PlasmaVoid from "@/components/PlasmaVoid";
+import { ArrowUpRight, Code2, FileText, Wrench, ShieldCheck, Github, Mail, FlaskConical, Hand } from "lucide-react";
 
 const destinations = [
-  { name: "OS", path: "/os", domain: "sharma-raghav.com/os", icon: Code2 },
-  { name: "Portfolio", path: "/portfolio", domain: "sharma-raghav.com/portfolio", icon: FileText },
-  { name: "THE LAB", path: "/lab", domain: "sharma-raghav.com/lab", icon: FlaskConical },
-  { name: "Tools", path: "https://tools.sharma-raghav.com", domain: "tools.sharma-raghav.com", icon: Wrench },
-  { name: "DigiTrust", path: "https://digitrust.sharma-raghav.com", domain: "digitrust.sharma-raghav.com", icon: ShieldCheck },
-  { name: "Sign Language Translator", path: "https://signtranslator.sharma-raghav.com", domain: "signtranslator.sharma-raghav.com", icon: Hand },
-  { name: "GitHub", path: "https://github.com/raghav19sh", domain: "github.com/raghav19sh", icon: Github },
-  { name: "Contact", path: "mailto:contact@sharma-raghav.com", domain: "contact@sharma-raghav.com", icon: Mail },
+  { name: "Portfolio", path: "/portfolio", label: "Selected work & background", icon: FileText },
+  { name: "OS", path: "/os", label: "Interactive personal workspace", icon: Code2 },
+  { name: "The Lab", path: "/lab", label: "Experiments & technical notes", icon: FlaskConical },
+  { name: "Tools", path: "https://tools.sharma-raghav.com", label: "Browser-based utilities", icon: Wrench },
+  { name: "DigiTrust", path: "https://digitrust.sharma-raghav.com", label: "Digital trust project", icon: ShieldCheck },
+  { name: "SignTranslator", path: "https://signtranslator.sharma-raghav.com", label: "Sign-language translation", icon: Hand },
 ];
 
 export default function HomePage() {
   return (
-    <main id="main-content" className="dark-minimal-home">
-      <PlasmaVoid />
-      <header className="dm-header">
-        <Link href="/" className="dm-brand">RAGHAV SHARMA</Link>
-        <nav aria-label="Main navigation">
-          <Link href="/">Home</Link>
-          <Link href="/os">OS</Link>
-          <Link href="/portfolio">Portfolio</Link>
-          <a href="mailto:contact@sharma-raghav.com">Contact</a>
-          <span className="dm-theme-mark" aria-label="Dark theme"><Moon size={14} /></span>
-        </nav>
-      </header>
-
-      <section className="dm-hero">
-        <p className="dm-index">PERSONAL WEBSPACE <span>/ 01</span></p>
-        <div className="dm-hero-copy">
-          <p className="dm-kicker">CYBERSECURITY · DIGITAL TRUST · SOFTWARE</p>
-          <h1>Build.<br />Explore.<br /><em>Secure.</em></h1>
-          <p className="dm-description">A collection of tools, experiments, and projects at the intersection of security and technology.</p>
-        </div>
-        <p className="dm-void-caption">SYSTEMS / RESEARCH / OPEN SOURCE</p>
+    <main className="minimal-home" id="main-content">
+      <header className="mh-header"><Link href="/" className="mh-brand">RAGHAV SHARMA</Link><span>PERSONAL WEBSPACE / 2026</span><a href="mailto:contact@sharma-raghav.com">CONTACT <ArrowUpRight size={13} /></a></header>
+      <section className="mh-hero">
+        <p className="mh-label"><span /> CYBERSECURITY · DIGITAL FORENSICS · SOFTWARE</p>
+        <h1>Raghav Sharma<span>.</span></h1>
+        <p className="mh-description">Building, investigating, and exploring technology—with security and curiosity at the center.</p>
+        <div className="mh-hero-links"><Link href="/portfolio">PORTFOLIO <ArrowUpRight size={14} /></Link><Link href="/resume">RESUME <ArrowUpRight size={14} /></Link><a href="https://github.com/raghav19sh" target="_blank" rel="noreferrer"><Github size={14} /> GITHUB <ArrowUpRight size={14} /></a></div>
       </section>
-
-      <section className="dm-destinations" aria-label="Websites and projects">
-        {destinations.map((item, index) => {
-          const Icon = item.icon;
-          const external = item.path.startsWith("http") || item.path.startsWith("mailto:");
-          const inner = <><span className="dm-card-index">0{index + 1}</span><span className="dm-card-icon"><Icon size={18} strokeWidth={1.5} /></span><span className="dm-card-copy"><strong>{item.name}</strong><small>{item.domain}</small></span><ArrowUpRight className="dm-card-arrow" size={16} /></>;
-          return external
-            ? <a className="dm-card" key={item.name} href={item.path} target={item.path.startsWith("http") ? "_blank" : undefined} rel={item.path.startsWith("http") ? "noreferrer" : undefined}>{inner}</a>
-            : <Link className="dm-card" key={item.name} href={item.path}>{inner}</Link>;
-        })}
-      </section>
-
-      <footer className="dm-footer">
-        <span><i /> INDIA · INDEPENDENT PROJECTS</span>
-        <span>© {new Date().getFullYear()} RAGHAV SHARMA</span>
-      </footer>
+      <section className="mh-directory" aria-label="Projects and destinations"><div className="mh-directory-head"><span>DIRECTORY</span><span>06 DESTINATIONS</span></div>{destinations.map((item,i)=>{const Icon=item.icon;const external=item.path.startsWith("http");return external?<a className="mh-row" key={item.name} href={item.path} target="_blank" rel="noreferrer"><span className="mh-index">{String(i+1).padStart(2,"0")}</span><Icon size={17} strokeWidth={1.5}/><span className="mh-row-copy"><strong>{item.name}</strong><small>{item.label}</small></span><ArrowUpRight size={15}/></a>:<Link className="mh-row" key={item.name} href={item.path}><span className="mh-index">{String(i+1).padStart(2,"0")}</span><Icon size={17} strokeWidth={1.5}/><span className="mh-row-copy"><strong>{item.name}</strong><small>{item.label}</small></span><ArrowUpRight size={15}/></Link>})}</section>
+      <footer className="mh-footer"><span>INDIA · INDEPENDENT PROJECTS</span><span>© {new Date().getFullYear()} RAGHAV SHARMA</span><a href="mailto:contact@sharma-raghav.com"><Mail size={13}/> GET IN TOUCH</a></footer>
     </main>
   );
 }
