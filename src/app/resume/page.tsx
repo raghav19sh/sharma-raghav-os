@@ -45,7 +45,7 @@ export default function ResumePage() {
         <section className="resume-section">
           <span className="resume-label">SELECTED PROJECTS</span>
           <div className="resume-projects">
-            <article><strong>Sharma-Raghav OS</strong><span>Cybersecurity portfolio workstation</span></article>
+            <article><strong>RAIN</strong><span>Local-first voice assistant and automation</span></article>
             <article><strong>DigiTrust</strong><span>Digital trust analysis platform</span></article>
             <article><strong>ThreatShield</strong><span>QR phishing / QRishing protection</span></article>
             <article><strong>SOC Detection Lab</strong><span>Detection engineering and threat hunting</span></article>

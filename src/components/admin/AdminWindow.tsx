@@ -2,7 +2,6 @@
 
 import {
   FilePlus2,
-  Image,
   LayoutDashboard,
   LockKeyhole,
   LogOut,
@@ -15,8 +14,8 @@ import { type FormEvent, useEffect, useState } from "react";
 
 type Profile = { display_name: string; headline: string | null; bio: string | null; location: string | null; email_public: string | null; linkedin_url: string | null; github_url: string | null };
 type RecordItem = { id: string; title: string; slug: string; status: string };
-type AdminData = { profile: Profile | null; projects: RecordItem[]; research: RecordItem[]; wallpaperUrl: string };
-type Tab = "dashboard" | "wallpaper" | "projects" | "research" | "profile" | "system";
+type AdminData = { profile: Profile | null; projects: RecordItem[]; research: RecordItem[] };
+type Tab = "dashboard" | "projects" | "research" | "profile" | "system";
 
 export default function AdminWindow() {
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
@@ -94,7 +93,7 @@ export default function AdminWindow() {
         <div className="admin-lock"><LockKeyhole size={28} /></div>
         <span className="section-label">PRIVILEGED ACCESS</span>
         <h2>Admin Console</h2>
-        <p>This area can modify the public OS. Authentication happens on the server.</p>
+        <p>This area can modify the public website. Authentication happens on the server.</p>
         <form onSubmit={login}>
           <label>Password<input autoFocus autoComplete="current-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} /></label>
           {loginError && <div className="admin-error">{loginError}</div>}
@@ -109,7 +108,6 @@ export default function AdminWindow() {
 
   const tabs: Array<{ id: Tab; label: string; icon: typeof LayoutDashboard }> = [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { id: "wallpaper", label: "Wallpaper", icon: Image },
     { id: "projects", label: "Projects", icon: FilePlus2 },
     { id: "research", label: "Research", icon: Wrench },
     { id: "profile", label: "Profile", icon: UserRound },
@@ -119,7 +117,7 @@ export default function AdminWindow() {
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar">
-        <div className="admin-brand"><ShieldCheck size={18} /><div><strong>ADMIN OS</strong><span>PRIVILEGED MODE</span></div></div>
+        <div className="admin-brand"><ShieldCheck size={18} /><div><strong>ADMIN PANEL</strong><span>PRIVILEGED MODE</span></div></div>
         <nav>
           {tabs.map(({ id, label, icon: Icon }) => (
             <button key={id} className={tab === id ? "admin-tab is-active" : "admin-tab"} type="button" onClick={() => { setTab(id); setNotice(""); }}><Icon size={14} />{label}</button>
@@ -132,7 +130,6 @@ export default function AdminWindow() {
         <div className="admin-heading"><div><span className="section-label">CONTROL CENTER</span><h2>{tabs.find((item) => item.id === tab)?.label}</h2></div><span className="admin-secure"><ShieldCheck size={12} /> AUTHENTICATED</span></div>
         {notice && <div className={notice === "Saved successfully." ? "admin-notice" : "admin-error"}>{notice}</div>}
         {tab === "dashboard" && <Dashboard data={data} />}
-        {tab === "wallpaper" && <WallpaperEditor value={data.wallpaperUrl} onSave={(url) => save("/api/admin/wallpaper", { url })} busy={busy} />}
         {tab === "projects" && <ProjectEditor projects={data.projects} onSave={(payload) => save("/api/admin/projects", payload)} busy={busy} />}
         {tab === "research" && <ResearchEditor research={data.research} onSave={(payload) => save("/api/admin/research", payload)} busy={busy} />}
         {tab === "profile" && <ProfileEditor profile={data.profile} onSave={(payload) => save("/api/admin/profile", payload)} busy={busy} />}
@@ -146,25 +143,12 @@ function Dashboard({ data }: { data: AdminData }) {
   return <div className="admin-grid">
     <Stat label="Public projects" value={data.projects.length} />
     <Stat label="Research records" value={data.research.length} />
-    <Stat label="Wallpaper" value={data.wallpaperUrl.startsWith("http") ? "REMOTE" : "LOCAL"} />
-    <div className="admin-card admin-span-2"><span className="section-label">ADMIN SCOPE</span><p>Publish projects and research, change the OS wallpaper, update the public profile, or lock the admin session.</p></div>
+    <div className="admin-card admin-span-2"><span className="section-label">ADMIN SCOPE</span><p>Publish projects and research, update the public profile, or lock the admin session.</p></div>
     <div className="admin-card"><span className="section-label">WRITE PATH</span><p>Privileged mutations happen server-side with the Supabase service role. The browser never receives that secret.</p></div>
   </div>;
 }
 
 function Stat({ label, value }: { label: string; value: string | number }) { return <div className="admin-card"><span className="section-label">{label}</span><strong className="admin-stat">{value}</strong></div>; }
-
-function WallpaperEditor({ value, onSave, busy }: { value: string; onSave: (value: string) => void; busy: boolean }) {
-  const [url, setUrl] = useState(value);
-  return <div className="admin-card">
-    <span className="section-label">OS WALLPAPER</span>
-    <h3>Change the public desktop wallpaper</h3>
-    <label>Image URL<input value={url} onChange={(event) => setUrl(event.target.value)} placeholder="/wallpaper.svg or https://…" /></label>
-    <p className="admin-help">Use a deployed local asset or a stable HTTPS image. This value is stored server-side and used by every visitor.</p>
-    <div className="admin-wallpaper-preview" style={{ backgroundImage: "url(" + (url || "/wallpaper.svg") + ")" }} />
-    <button className="admin-primary" type="button" disabled={busy || !url.trim()} onClick={() => onSave(url.trim())}><Save size={14} />{busy ? "SAVING…" : "SAVE WALLPAPER"}</button>
-  </div>;
-}
 
 function ProjectEditor({ projects, onSave, busy }: { projects: RecordItem[]; onSave: (payload: Record<string, unknown>) => void; busy: boolean }) {
   const empty = { title: "", slug: "", kind: "project", summary: "", body: "", repo_url: "", live_url: "", stack: "", status: "active", started_at: "" };
