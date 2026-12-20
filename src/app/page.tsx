@@ -27,7 +27,7 @@ const commands = [
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCommand, setActiveCommand] = useState(0);
-  const current = commands[activeCommand];
+  const current = commands[activeCommand] ?? commands[0]!;
   const closeMenu = () => setMenuOpen(false);
 
   return <main id="main-content" className="ethiack-site">
