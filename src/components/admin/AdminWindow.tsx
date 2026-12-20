@@ -94,7 +94,7 @@ export default function AdminWindow() {
         <div className="admin-lock"><LockKeyhole size={28} /></div>
         <span className="section-label">PRIVILEGED ACCESS</span>
         <h2>Admin Console</h2>
-        <p>This area can modify the public OS. Authentication happens on the server.</p>
+        <p>This area can modify the public website. Authentication happens on the server.</p>
         <form onSubmit={login}>
           <label>Password<input autoFocus autoComplete="current-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} /></label>
           {loginError && <div className="admin-error">{loginError}</div>}
@@ -119,7 +119,7 @@ export default function AdminWindow() {
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar">
-        <div className="admin-brand"><ShieldCheck size={18} /><div><strong>ADMIN OS</strong><span>PRIVILEGED MODE</span></div></div>
+        <div className="admin-brand"><ShieldCheck size={18} /><div><strong>ADMIN PANEL</strong><span>PRIVILEGED MODE</span></div></div>
         <nav>
           {tabs.map(({ id, label, icon: Icon }) => (
             <button key={id} className={tab === id ? "admin-tab is-active" : "admin-tab"} type="button" onClick={() => { setTab(id); setNotice(""); }}><Icon size={14} />{label}</button>

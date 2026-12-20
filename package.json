@@ -1,8 +1,8 @@
 {
-  "name": "sharma-raghav-os",
+  "name": "raghav-sharma-security",
   "version": "3.0.0",
   "private": true,
-  "description": "Raghav Sharma \u2014 cybersecurity portfolio workstation.",
+  "description": "Raghav Sharma — cybersecurity, research and engineering portfolio.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
