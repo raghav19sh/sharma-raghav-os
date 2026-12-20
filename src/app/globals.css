@@ -1442,3 +1442,39 @@ body{background:var(--et-paper);color:var(--et-ink)}
 .lab-output button:hover,.lab-toggle button:hover,.lab-actions button:hover,.lab-verify button:hover{background:#78060612}
 .lab-meter span{background:linear-gradient(90deg,#780606,#b54c4c)}
 .lab input:focus,.lab textarea:focus,.lab select:focus{border-color:#780606}
+
+/* Standalone admin and resume pages share the new crimson identity */
+.admin-page{min-height:100vh;padding:34px;background:#f5f3ef;color:#171312}
+.admin-page .admin-shell{min-height:calc(100vh - 68px);height:auto;border:1px solid rgba(20,18,16,.14);background:#eeece7;box-shadow:0 20px 70px rgba(20,10,10,.08)}
+.admin-page .admin-sidebar{background:#211716;border-color:#392827}
+.admin-page .admin-brand{color:#fff}.admin-page .admin-brand span{color:#c28a8a}
+.admin-page .admin-tab,.admin-page .admin-logout{color:#c2b1ac}
+.admin-page .admin-tab:hover,.admin-page .admin-tab.is-active{background:#780606;color:#fff}
+.admin-page .admin-main{background:#f5f3ef;color:#171312}
+.admin-page .admin-heading h2{color:#171312}
+.admin-page .admin-card{background:#fffdfa;border-color:rgba(20,18,16,.14);color:#211c19}
+.admin-page .admin-card p,.admin-page .admin-login p{color:#756d66}
+.admin-page .admin-login{color:#171312}
+.admin-page .admin-login h2{color:#171312}
+.admin-page .admin-login label,.admin-page .admin-card label{color:#6f625c}
+.admin-page .admin-login input,.admin-page .admin-card input,.admin-page .admin-card textarea{background:#fff;border-color:#d9d0ca;color:#211c19}
+.admin-page .admin-lock{background:#780606;color:#fff;border-color:#780606;box-shadow:none}
+.admin-page .admin-primary{background:#780606;color:white}
+.admin-page .admin-primary:hover{background:#580404}
+.admin-page .section-label{color:#780606}
+.admin-page .admin-error{color:#780606}
+.admin-page .admin-notice{color:#326b45}
+.admin-page .admin-secure{color:#780606}
+.admin-page .admin-page-footer{border-color:#ddd4ce}
+.resume-page{min-height:100vh;padding:34px;background:#f5f3ef;color:#171312}
+.resume-back{color:#780606}.resume-back:hover{color:#a20b0b}
+.resume-header{border:1px solid rgba(20,18,16,.14);border-radius:0;background:#fffdfa;box-shadow:none}
+.resume-kicker,.resume-label{color:#780606}
+.resume-header h1{color:#171312}
+.resume-header p,.resume-contact,.resume-section p{color:#6f6862}
+.resume-section{border-color:rgba(20,18,16,.14);background:transparent}
+.resume-section h2{color:#211c19}
+.resume-projects article{border-color:rgba(20,18,16,.14)}
+.resume-projects strong{color:#211c19}
+.resume-projects span{color:#756d66}
+@media(max-width:640px){.admin-page{padding:12px}.admin-page .admin-shell{min-height:calc(100vh - 24px);grid-template-columns:1fr}.admin-page .admin-sidebar{padding:12px}.admin-page .admin-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-page .admin-logout{margin-top:10px}.resume-page{padding:18px}.resume-header{flex-direction:column;padding:20px}}
